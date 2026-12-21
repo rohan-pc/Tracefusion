@@ -1,0 +1,6 @@
+{
+  "name": "TRACEFUSION — Attack Surface Intelligence",
+  "description": "External attack surface management and infrastructure intelligence console for monitoring domains, active hosts, TLS certificates, infrastructure graphs, and security findings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

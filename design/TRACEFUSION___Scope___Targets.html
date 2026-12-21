@@ -1,0 +1,610 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scope &amp; Targets — TRACEFUSION</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e6e786233888942c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B1020',
+        'surface-secondary': '#101827',
+        'surface-panel': '#151F30',
+        'surface-elevated': '#1B293B',
+        'surface-hover': '#273142',
+        'on-surface': '#E8EEF6',
+        'on-surface-muted': '#91A0B5',
+        'border': '#29374A',
+        'outline-subtle': '#3D475A',
+        'primary': '#36C5F0',
+        'on-primary': '#001F29',
+        'primary-container': '#003544',
+        'on-primary-container': '#B9EAFF',
+        'secondary': '#36B8A0',
+        'on-secondary': '#00201A',
+        'secondary-container': '#00382E',
+        'on-secondary-container': '#7EF7DD',
+        'success': '#36B37E',
+        'on-success': '#002113',
+        'success-container': '#003823',
+        'on-success-container': '#82F9BE',
+        'warning': '#E8B04A',
+        'on-warning': '#271900',
+        'warning-container': '#422C00',
+        'on-warning-container': '#FFDEAB',
+        'critical': '#EF6262',
+        'on-critical': '#410006',
+        'critical-container': '#68000F',
+        'on-critical-container': '#FFDAD8',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tf-canvas-bg {
+      background-color: #0B1020;
+      background-image: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(54, 197, 240, 0.05) 0%, rgba(11, 16, 32, 0) 70%);
+    }
+    .tf-page-enter {
+      animation: tfPageEnter 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @keyframes tfPageEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tf-page-enter { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="tf-canvas-bg text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-full lg:w-60 shrink-0 bg-surface-secondary border-b lg:border-b-0 lg:border-r border-border lg:min-h-screen flex flex-col justify-between">
+      <div>
+        <div class="px-lg py-lg border-b border-border flex items-center justify-between">
+          <div class="flex items-center gap-md">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="2" y="2" width="24" height="24" rx="5" fill="#151F30" stroke="#29374A" stroke-width="1.2"></rect>
+              <path d="M14 6.5L20.5 10.25V17.75L14 21.5L7.5 17.75V10.25L14 6.5Z" stroke="#36C5F0" stroke-width="1.4"></path>
+              <circle cx="14" cy="14" r="2.2" fill="#36B8A0"></circle>
+              <path d="M14 6.5V11.8M20.5 17.75L15.9 15.1M7.5 17.75L12.1 15.1" stroke="#36C5F0" stroke-width="1.2" stroke-linecap="round"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-wider">TRACEFUSION</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Attack Surface Intel</span>
+            </div>
+          </div>
+          <button type="button" id="mobile-nav-toggle" aria-label="Toggle navigation" class="lg:hidden p-xs rounded bg-surface-elevated border border-border text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" aria-label="Primary" class="hidden lg:flex flex-col gap-xs p-md">
+          <a href="../overview/Overview.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Overview</span>
+          </a>
+          <a href="../scope-targets/ScopeTargets.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-surface-elevated text-primary border border-border transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gps_fixed</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Scope &amp; Targets</span>
+          </a>
+          <a href="../asset-discovery/AssetDiscovery.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radar</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Asset Discovery</span>
+          </a>
+          <a href="../infrastructure-map/InfrastructureMap.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Infrastructure Map</span>
+          </a>
+          <a href="../change-monitoring/ChangeMonitoring.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Change Monitoring</span>
+          </a>
+          <a href="../tls-intelligence/TlsIntelligence.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">TLS Intelligence</span>
+          </a>
+          <a href="../findings/Findings.html" class="flex items-center justify-between gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Findings</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-xs rounded-sm bg-surface-elevated text-on-surface-muted tabular-nums">14</span>
+          </a>
+          <a href="../reports/Reports.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-sm p-md border-t border-border">
+        <div class="px-md py-sm rounded bg-surface-panel border border-border flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="System operational" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Collectors Online</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">3/3</span>
+        </div>
+        <button type="button" class="flex items-center gap-md px-md py-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel transition-colors duration-state-change text-left">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Settings</span>
+        </button>
+        <div class="flex items-center gap-md px-md py-xs" data-component-id="user-profile" data-component-type="profile">
+          <div class="w-7 h-7 rounded bg-primary-container border border-primary/30 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[16px] text-on-primary-container" aria-hidden="true">shield_person</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Security Analyst</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">TRACEFUSION Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 flex flex-col pb-24 tf-page-enter">
+      <header class="border-b border-border bg-surface-secondary/60 px-xl py-lg flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center gap-md">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Scope &amp; Targets</h1>
+            <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-elevated text-on-surface-muted border border-border font-label text-label-sm">DEMO GOVERNANCE</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Define authorized root domains, IP ranges, exclusions, and passive/active discovery boundaries.</p>
+        </div>
+        <div class="flex items-center gap-md">
+          <button id="open-add-target-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:opacity-90 active:scale-[0.99] transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Add Target</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="p-xl flex flex-col gap-xl max-w-[1440px] w-full mx-auto">
+        <!-- Authorization Warning Banner for Active Discovery -->
+        <section role="region" aria-label="Active discovery authorization notice" class="p-md rounded-md bg-warning-container/40 border border-warning/40 flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-[20px] text-warning mt-0.5 shrink-0" aria-hidden="true">warning</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-md text-on-warning-container">Written Authorization Required Before Active Discovery</span>
+              <p class="font-body text-body-sm text-on-surface-muted">Active DNS resolution, HTTP/TLS probing, and service checks transmit traffic directly to target infrastructure. Verify scope approval status before running active probes. (Frontend demonstration only.)</p>
+            </div>
+          </div>
+          <span class="px-sm py-xs rounded-sm bg-surface-panel border border-border font-mono text-mono-sm text-on-surface-muted">Policy: TF-AUTH-2026</span>
+        </section>
+
+        <!-- Discovery Mode Comparison -->
+        <section aria-label="Discovery modes" class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+          <article class="bg-surface-panel border border-border rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                <h2 class="font-headline text-headline-md text-on-surface">Passive Discovery</h2>
+              </div>
+              <span class="px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">Zero-Touch Collection</span>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-muted">Gathers external infrastructure intelligence from public records without sending packets to target hosts.</p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-sm font-body text-body-sm text-on-surface">
+              <li class="px-md py-sm rounded bg-surface-secondary border border-border flex items-center gap-sm"><span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">check_circle</span>Certificate Transparency</li>
+              <li class="px-md py-sm rounded bg-surface-secondary border border-border flex items-center gap-sm"><span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">check_circle</span>Passive DNS</li>
+              <li class="px-md py-sm rounded bg-surface-secondary border border-border flex items-center gap-sm"><span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">check_circle</span>Public WHOIS / RDAP</li>
+              <li class="px-md py-sm rounded bg-surface-secondary border border-border flex items-center gap-sm"><span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">check_circle</span>Public ASN Information</li>
+            </ul>
+          </article>
+
+          <article class="bg-surface-panel border border-border rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <h2 class="font-headline text-headline-md text-on-surface">Active Discovery</h2>
+              </div>
+              <span class="px-sm py-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Authorization Required</span>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-muted">Directly queries authorized targets to verify live DNS records, TLS handshakes, and exposed services.</p>
+            <ul class="grid grid-cols-1 sm:grid-cols-3 gap-sm font-body text-body-sm text-on-surface">
+              <li class="px-md py-sm rounded bg-surface-secondary border border-border flex items-center gap-sm"><span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">dns</span>DNS Resolution</li>
+              <li class="px-md py-sm rounded bg-surface-secondary border border-border flex items-center gap-sm"><span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">https</span>HTTP/TLS Probing</li>
+              <li class="px-md py-sm rounded bg-surface-secondary border border-border flex items-center gap-sm"><span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">lan</span>Approved Port Checks</li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Scope Status Summary Cards -->
+        <section aria-label="Scope status summary" class="grid grid-cols-2 lg:grid-cols-4 gap-md">
+          <div class="p-md rounded-md bg-surface-panel border border-border flex items-center justify-between">
+            <div>
+              <div class="font-label text-label-sm text-on-surface-muted">Authorized</div>
+              <div class="font-display text-headline-lg text-success tabular-nums">4</div>
+            </div>
+            <span class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+          </div>
+          <div class="p-md rounded-md bg-surface-panel border border-border flex items-center justify-between">
+            <div>
+              <div class="font-label text-label-sm text-on-surface-muted">Pending Approval</div>
+              <div class="font-display text-headline-lg text-warning tabular-nums">1</div>
+            </div>
+            <span class="px-sm py-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Passive Only</span>
+          </div>
+          <div class="p-md rounded-md bg-surface-panel border border-border flex items-center justify-between">
+            <div>
+              <div class="font-label text-label-sm text-on-surface-muted">Excluded</div>
+              <div class="font-display text-headline-lg text-on-surface tabular-nums">3</div>
+            </div>
+            <span class="px-sm py-xs rounded-sm bg-surface-elevated border border-border text-on-surface-muted font-label text-label-sm">Blocked</span>
+          </div>
+          <div class="p-md rounded-md bg-surface-panel border border-border flex items-center justify-between">
+            <div>
+              <div class="font-label text-label-sm text-on-surface-muted">Expired Authorization</div>
+              <div class="font-display text-headline-lg text-critical tabular-nums">1</div>
+            </div>
+            <span class="px-sm py-xs rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">Halted</span>
+          </div>
+        </section>
+
+        <!-- Authorized Targets + Scope Detail Panel -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-lg items-start">
+          <div class="xl:col-span-8 bg-surface-panel border border-border rounded-md overflow-hidden">
+            <header class="px-lg py-md border-b border-border bg-surface-secondary flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Authorized Targets</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Root domains, included subdomains, and approved IP ranges</p>
+              </div>
+              <select id="scope-status-filter" aria-label="Filter by authorization status" class="px-md py-xs bg-surface border border-border rounded text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all">All Statuses</option>
+                <option value="Authorized">Authorized</option>
+                <option value="Pending Approval">Pending Approval</option>
+                <option value="Expired Authorization">Expired Authorization</option>
+              </select>
+            </header>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-secondary border-b border-border">
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Target / Range</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Included Scope</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Scope Profile</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Status</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="authorized-tbody" class="divide-y divide-border">
+                  <tr data-scope-id="0" data-status="Authorized" class="scope-row bg-surface-elevated cursor-pointer transition-colors duration-state-change">
+                    <td class="px-md py-md font-mono text-mono-sm text-primary">meridian-sec.io</td>
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface-muted">*.meridian-sec.io</td>
+                    <td class="px-md py-md font-body text-body-sm text-on-surface">Balanced (Passive + Active)</td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Authorized</span></td>
+                    <td class="px-md py-md text-right whitespace-nowrap">
+                      <button type="button" class="view-scope-btn px-sm py-xs rounded bg-surface-elevated border border-border text-label-sm font-label text-on-surface hover:bg-surface-hover">Details</button>
+                      <button type="button" class="edit-scope-btn px-sm py-xs rounded bg-surface-elevated border border-border text-label-sm font-label text-primary hover:bg-surface-hover ml-1">Edit</button>
+                    </td>
+                  </tr>
+                  <tr data-scope-id="1" data-status="Authorized" class="scope-row hover:bg-surface-elevated cursor-pointer transition-colors duration-state-change">
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface">198.51.100.0/24</td>
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface-muted">EU Edge Ingress Block</td>
+                    <td class="px-md py-md font-body text-body-sm text-on-surface">Deep Service &amp; TLS</td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Authorized</span></td>
+                    <td class="px-md py-md text-right whitespace-nowrap">
+                      <button type="button" class="view-scope-btn px-sm py-xs rounded bg-surface-elevated border border-border text-label-sm font-label text-on-surface hover:bg-surface-hover">Details</button>
+                      <button type="button" class="edit-scope-btn px-sm py-xs rounded bg-surface-elevated border border-border text-label-sm font-label text-primary hover:bg-surface-hover ml-1">Edit</button>
+                    </td>
+                  </tr>
+                  <tr data-scope-id="2" data-status="Authorized" class="scope-row hover:bg-surface-elevated cursor-pointer transition-colors duration-state-change">
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface">pay-gw.meridian-sec.io</td>
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface-muted">*.pay-gw.meridian-sec.io</td>
+                    <td class="px-md py-md font-body text-body-sm text-on-surface">Balanced (Passive + Active)</td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Authorized</span></td>
+                    <td class="px-md py-md text-right whitespace-nowrap">
+                      <button type="button" class="view-scope-btn px-sm py-xs rounded bg-surface-elevated border border-border text-label-sm font-label text-on-surface hover:bg-surface-hover">Details</button>
+                      <button type="button" class="edit-scope-btn px-sm py-xs rounded bg-surface-elevated border border-border text-label-sm font-label text-primary hover:bg-surface-hover ml-1">Edit</button>
+                    </td>
+                  </tr>
+                  <tr data-scope-id="3" data-status="Pending Approval" class="scope-row hover:bg-surface-elevated cursor-pointer transition-colors duration-state-change">
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface">partner-portal.meridian-sec.io</td>
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface-muted">Single FQDN</td>
+                    <td class="px-md py-md font-body text-body-sm text-on-surface">Passive Intelligence Only</td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Pending Approval</span></td>
+                    <td class="px-md py-md text-right whitespace-nowrap">
+                      <button type="button" class="view-scope-btn px-sm py-xs rounded bg-surface-elevated border border-border text-label-sm font-label text-on-surface hover:bg-surface-hover">Details</button>
+                      <button type="button" class="edit-scope-btn px-sm py-xs rounded bg-surface-elevated border border-border text-label-sm font-label text-primary hover:bg-surface-hover ml-1">Edit</button>
+                    </td>
+                  </tr>
+                  <tr data-scope-id="4" data-status="Expired Authorization" class="scope-row hover:bg-surface-elevated cursor-pointer transition-colors duration-state-change">
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface">legacy-lab.meridian-sec.io</td>
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface-muted">203.0.113.192/28</td>
+                    <td class="px-md py-md font-body text-body-sm text-on-surface">Suspended (Expired)</td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">Expired Authorization</span></td>
+                    <td class="px-md py-md text-right whitespace-nowrap">
+                      <button type="button" class="view-scope-btn px-sm py-xs rounded bg-surface-elevated border border-border text-label-sm font-label text-on-surface hover:bg-surface-hover">Details</button>
+                      <button type="button" class="edit-scope-btn px-sm py-xs rounded bg-surface-elevated border border-border text-label-sm font-label text-primary hover:bg-surface-hover ml-1">Edit</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Scope Details Inspector -->
+          <aside aria-label="Scope details inspector" class="xl:col-span-4 bg-surface-panel border border-border rounded-md p-lg flex flex-col gap-lg">
+            <header class="pb-md border-b border-border flex items-start justify-between gap-md">
+              <div class="flex flex-col gap-xs min-w-0">
+                <span class="font-label text-label-sm uppercase text-primary">Scope Details</span>
+                <h3 id="scope-detail-target" class="font-mono text-mono-md text-on-surface">meridian-sec.io</h3>
+              </div>
+              <span id="scope-detail-status" class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Authorized</span>
+            </header>
+
+            <dl class="grid grid-cols-2 gap-md text-body-sm">
+              <div class="flex flex-col gap-xs">
+                <dt class="text-on-surface-muted">Included Subdomains</dt>
+                <dd id="scope-detail-sub" class="font-mono text-mono-sm text-on-surface">*.meridian-sec.io</dd>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <dt class="text-on-surface-muted">Approved IP Ranges</dt>
+                <dd id="scope-detail-ips" class="font-mono text-mono-sm text-on-surface">198.51.100.0/24, 203.0.113.0/24</dd>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <dt class="text-on-surface-muted">Scope Profile</dt>
+                <dd id="scope-detail-profile" class="text-on-surface">Balanced (Passive + Active)</dd>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <dt class="text-on-surface-muted">Authorization Window</dt>
+                <dd id="scope-detail-window" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">Through 2027-06-30</dd>
+              </div>
+            </dl>
+
+            <div class="pt-md border-t border-border flex items-center gap-sm">
+              <button id="detail-edit-btn" type="button" class="flex-1 px-md py-sm rounded bg-surface-elevated border border-border text-on-surface font-label text-label-md hover:bg-surface-hover cursor-pointer">Edit Scope</button>
+              <button id="detail-remove-btn" type="button" class="px-md py-sm rounded bg-critical-container/60 border border-critical/40 text-on-critical-container font-label text-label-md hover:bg-critical-container cursor-pointer">Remove Target</button>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Excluded Targets & Restricted Infrastructure -->
+        <section aria-label="Excluded targets" class="bg-surface-panel border border-border rounded-md overflow-hidden">
+          <header class="px-lg py-md border-b border-border bg-surface-secondary flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Excluded Targets &amp; Restricted Infrastructure</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Explicitly blocked domains, IP ranges, and out-of-bounds third-party endpoints</p>
+            </div>
+            <span class="px-sm py-xs rounded-sm bg-surface-elevated border border-border font-label text-label-sm text-on-surface-muted">Never Probed</span>
+          </header>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-secondary border-b border-border">
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Excluded Target</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Category</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Restriction Reason</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-muted uppercase">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-surface-elevated transition-colors duration-state-change">
+                  <td class="px-md py-md font-mono text-mono-sm text-on-surface">corp-hr.meridian-sec.io</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-muted">Excluded Domain</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-muted">Managed SaaS HR portal (third-party tenant)</td>
+                  <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-surface-elevated border border-border text-on-surface-muted font-label text-label-sm">Excluded</span></td>
+                </tr>
+                <tr class="hover:bg-surface-elevated transition-colors duration-state-change">
+                  <td class="px-md py-md font-mono text-mono-sm text-on-surface">192.0.2.0/24</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-muted">Excluded IP Range</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-muted">Shared carrier-grade NAT / partner transit</td>
+                  <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-surface-elevated border border-border text-on-surface-muted font-label text-label-sm">Excluded</span></td>
+                </tr>
+                <tr class="hover:bg-surface-elevated transition-colors duration-state-change">
+                  <td class="px-md py-md font-mono text-mono-sm text-on-surface">scada-gw.meridian-sec.io</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-muted">Restricted Infrastructure</td>
+                  <td class="px-md py-md font-body text-body-sm text-on-surface-muted">Safety-critical OT telemetry gateway — active probing prohibited</td>
+                  <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-surface-elevated border border-border text-on-surface-muted font-label text-label-sm">Excluded</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Edit Target Modal -->
+  <div id="scope-modal" hidden class="fixed inset-0 z-50 bg-surface/80 flex items-center justify-center p-lg">
+    <div role="dialog" aria-modal="true" aria-labelledby="scope-modal-title" class="w-full max-w-lg bg-surface-elevated border border-outline-subtle rounded-md shadow-2xl overflow-hidden">
+      <header class="px-lg py-md border-b border-border flex items-center justify-between">
+        <h2 id="scope-modal-title" class="font-headline text-headline-md text-on-surface">Add Authorized Target</h2>
+        <button id="close-scope-modal" type="button" aria-label="Close modal" class="w-8 h-8 rounded bg-surface-panel border border-border text-on-surface-muted hover:text-on-surface flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </header>
+      <div class="p-lg flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Root Domain or IP Range</span>
+          <input id="modal-target-input" type="text" placeholder="e.g. api.meridian-sec.io or 198.51.100.0/24" class="w-full px-md py-sm bg-surface border border-border rounded font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Discovery Mode &amp; Profile</span>
+          <select id="modal-profile-select" class="w-full px-md py-sm bg-surface border border-border rounded text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option>Balanced (Passive + Active)</option>
+            <option>Passive Intelligence Only</option>
+            <option>Deep Service &amp; TLS</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Authorization Status</span>
+          <select id="modal-status-select" class="w-full px-md py-sm bg-surface border border-border rounded text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option>Authorized</option>
+            <option>Pending Approval</option>
+            <option>Excluded</option>
+          </select>
+        </label>
+      </div>
+      <footer class="px-lg py-md border-t border-border bg-surface-panel flex items-center justify-end gap-sm">
+        <button id="cancel-scope-modal" type="button" class="px-lg py-sm rounded bg-surface-elevated border border-border text-on-surface font-label text-label-md hover:bg-surface-hover cursor-pointer">Cancel</button>
+        <button id="save-scope-modal" type="button" class="px-lg py-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer">Save Target (Demo)</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="scope-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 px-lg py-md rounded bg-surface-elevated border border-primary/50 text-on-surface shadow-xl flex items-center gap-md">
+    <span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>
+    <span id="scope-toast-msg" class="font-body text-body-sm">Scope updated (UI demonstration).</span>
+  </div>
+
+  <script>
+    (function () {
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const sidebarNav = document.getElementById('sidebar-nav');
+      if (mobileToggle && sidebarNav) {
+        mobileToggle.addEventListener('click', () => sidebarNav.classList.toggle('hidden'));
+      }
+
+      const scopes = [
+        { target: 'meridian-sec.io', sub: '*.meridian-sec.io', ips: '198.51.100.0/24, 203.0.113.0/24', profile: 'Balanced (Passive + Active)', window: 'Through 2027-06-30', status: 'Authorized', badgeClass: 'bg-success-container text-on-success-container' },
+        { target: '198.51.100.0/24', sub: 'EU Edge Ingress Block', ips: '198.51.100.0/24', profile: 'Deep Service & TLS', window: 'Through 2027-06-30', status: 'Authorized', badgeClass: 'bg-success-container text-on-success-container' },
+        { target: 'pay-gw.meridian-sec.io', sub: '*.pay-gw.meridian-sec.io', ips: '203.0.113.0/26', profile: 'Balanced (Passive + Active)', window: 'Through 2027-03-31', status: 'Authorized', badgeClass: 'bg-success-container text-on-success-container' },
+        { target: 'partner-portal.meridian-sec.io', sub: 'Single FQDN', ips: '198.51.100.90/32', profile: 'Passive Intelligence Only', window: 'Awaiting sign-off', status: 'Pending Approval', badgeClass: 'bg-warning-container text-on-warning-container' },
+        { target: 'legacy-lab.meridian-sec.io', sub: '203.0.113.192/28', ips: '203.0.113.192/28', profile: 'Suspended (Expired)', window: 'Expired 2026-11-30', status: 'Expired Authorization', badgeClass: 'bg-critical-container text-on-critical-container' }
+      ];
+
+      let activeIdx = 0;
+      function selectScope(idx) {
+        activeIdx = idx;
+        const s = scopes[idx];
+        if (!s) return;
+        document.querySelectorAll('.scope-row').forEach((r) => {
+          r.classList.toggle('bg-surface-elevated', Number(r.dataset.scopeId) === idx);
+        });
+        document.getElementById('scope-detail-target').textContent = s.target;
+        document.getElementById('scope-detail-sub').textContent = s.sub;
+        document.getElementById('scope-detail-ips').textContent = s.ips;
+        document.getElementById('scope-detail-profile').textContent = s.profile;
+        document.getElementById('scope-detail-window').textContent = s.window;
+        const statusEl = document.getElementById('scope-detail-status');
+        statusEl.textContent = s.status;
+        statusEl.className = 'px-sm py-xs rounded-sm font-label text-label-sm ' + s.badgeClass;
+      }
+
+      document.querySelectorAll('.scope-row').forEach((row) => {
+        row.addEventListener('click', () => selectScope(Number(row.dataset.scopeId)));
+      });
+
+      const statusFilter = document.getElementById('scope-status-filter');
+      if (statusFilter) {
+        statusFilter.addEventListener('change', () => {
+          const val = statusFilter.value;
+          document.querySelectorAll('.scope-row').forEach((row) => {
+            row.hidden = val !== 'all' && row.dataset.status !== val;
+          });
+        });
+      }
+
+      const toast = document.getElementById('scope-toast');
+      const toastMsg = document.getElementById('scope-toast-msg');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+      }
+
+      const modal = document.getElementById('scope-modal');
+      const modalTitle = document.getElementById('scope-modal-title');
+      const modalTarget = document.getElementById('modal-target-input');
+      function openModal(title, targetVal) {
+        modalTitle.textContent = title;
+        modalTarget.value = targetVal || '';
+        modal.hidden = false;
+      }
+
+      document.getElementById('open-add-target-btn').addEventListener('click', () => openModal('Add Authorized Target', ''));
+      document.getElementById('detail-edit-btn').addEventListener('click', () => openModal('Edit Scope Target', scopes[activeIdx].target));
+      document.querySelectorAll('.edit-scope-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.closest('.scope-row').dataset.scopeId);
+          selectScope(idx);
+          openModal('Edit Scope Target', scopes[idx].target);
+        });
+      });
+
+      document.getElementById('close-scope-modal').addEventListener('click', () => { modal.hidden = true; });
+      document.getElementById('cancel-scope-modal').addEventListener('click', () => { modal.hidden = true; });
+      document.getElementById('save-scope-modal').addEventListener('click', () => {
+        modal.hidden = true;
+        showToast('Scope configuration saved (frontend demonstration).');
+      });
+      document.getElementById('detail-remove-btn').addEventListener('click', () => {
+        showToast('Target removal queued for confirmation (frontend demonstration).');
+      });
+    })();
+  </script>
+
+
+</body></html>

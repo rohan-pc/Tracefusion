@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Findings — TRACEFUSION</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e6e786233888942c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B1020',
+        'surface-secondary': '#101827',
+        'surface-panel': '#151F30',
+        'surface-elevated': '#1B293B',
+        'surface-hover': '#273142',
+        'on-surface': '#E8EEF6',
+        'on-surface-muted': '#91A0B5',
+        'border': '#29374A',
+        'outline-subtle': '#3D475A',
+        'primary': '#36C5F0',
+        'on-primary': '#001F29',
+        'primary-container': '#003544',
+        'on-primary-container': '#B9EAFF',
+        'secondary': '#36B8A0',
+        'on-secondary': '#00201A',
+        'secondary-container': '#00382E',
+        'on-secondary-container': '#7EF7DD',
+        'success': '#36B37E',
+        'on-success': '#002113',
+        'success-container': '#003823',
+        'on-success-container': '#82F9BE',
+        'warning': '#E8B04A',
+        'on-warning': '#271900',
+        'warning-container': '#422C00',
+        'on-warning-container': '#FFDEAB',
+        'critical': '#EF6262',
+        'on-critical': '#410006',
+        'critical-container': '#68000F',
+        'on-critical-container': '#FFDAD8',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tf-canvas-bg {
+      background-color: #0B1020;
+      background-image: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(54, 197, 240, 0.05) 0%, rgba(11, 16, 32, 0) 70%);
+    }
+    @keyframes tfPageEnter {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tf-page-enter { animation: tfPageEnter 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .tf-page-enter { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="tf-canvas-bg text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside class="w-full lg:w-60 shrink-0 bg-surface-secondary border-b lg:border-b-0 lg:border-r border-border lg:min-h-screen flex flex-col justify-between">
+      <div>
+        <div class="px-lg py-lg border-b border-border flex items-center justify-between">
+          <div class="flex items-center gap-md">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="2" y="2" width="24" height="24" rx="5" fill="#151F30" stroke="#29374A" stroke-width="1.2"></rect>
+              <path d="M14 6.5L20.5 10.25V17.75L14 21.5L7.5 17.75V10.25L14 6.5Z" stroke="#36C5F0" stroke-width="1.4"></path>
+              <circle cx="14" cy="14" r="2.2" fill="#36B8A0"></circle>
+              <path d="M14 6.5V11.8M20.5 17.75L15.9 15.1M7.5 17.75L12.1 15.1" stroke="#36C5F0" stroke-width="1.2" stroke-linecap="round"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-wider">TRACEFUSION</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Attack Surface Intel</span>
+            </div>
+          </div>
+          <button type="button" id="mobile-nav-toggle" aria-label="Toggle navigation" class="lg:hidden p-xs rounded bg-surface-elevated border border-border text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" aria-label="Primary" class="hidden lg:flex flex-col gap-xs p-md">
+          <a href="../overview/Overview.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Overview</span>
+          </a>
+          <a href="../scope-targets/ScopeTargets.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gps_fixed</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Scope &amp; Targets</span>
+          </a>
+          <a href="../asset-discovery/AssetDiscovery.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radar</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Asset Discovery</span>
+          </a>
+          <a href="../infrastructure-map/InfrastructureMap.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Infrastructure Map</span>
+          </a>
+          <a href="../change-monitoring/ChangeMonitoring.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Change Monitoring</span>
+          </a>
+          <a href="../tls-intelligence/TlsIntelligence.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">TLS Intelligence</span>
+          </a>
+          <a href="../findings/Findings.html" aria-current="page" class="flex items-center justify-between gap-md px-md py-sm rounded bg-surface-elevated text-primary border border-border transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Findings</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-xs rounded-sm bg-surface-panel text-primary tabular-nums">14</span>
+          </a>
+          <a href="../reports/Reports.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-sm p-md border-t border-border">
+        <div class="px-md py-sm rounded bg-surface-panel border border-border flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <span class="inline-block w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Collectors Online</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">3/3</span>
+        </div>
+        <button type="button" class="flex items-center gap-md px-md py-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel transition-colors duration-state-change text-left">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Settings</span>
+        </button>
+        <div data-component-id="user-profile" data-component-type="profile" class="flex items-center gap-md px-md py-xs">
+          <div class="w-7 h-7 rounded bg-primary-container border border-primary/30 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[16px] text-on-primary-container" aria-hidden="true">shield_person</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Security Analyst</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">TRACEFUSION Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <header class="border-b border-border bg-surface-secondary/60 px-xl py-lg flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Security Findings</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Triage observations, potential concerns, and confirmed security issues with technical evidence.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="px-md py-xs rounded bg-critical-container text-on-critical-container font-label text-label-sm">2 Confirmed Vulnerabilities</span>
+          <span class="px-md py-xs rounded bg-warning-container text-on-warning-container font-label text-label-sm">5 Potential Concerns</span>
+          <span class="px-md py-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm">7 Observations</span>
+        </div>
+      </header>
+
+      <div class="p-xl flex flex-col gap-lg max-w-[1440px] w-full mx-auto tf-page-enter">
+        <!-- Filters -->
+        <div class="bg-surface-panel border border-border rounded-md px-lg py-md flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <select id="filter-severity" aria-label="Filter by severity" class="px-md py-xs bg-surface border border-border rounded text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Severities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+              <option value="Informational">Informational</option>
+            </select>
+            <select id="filter-class" aria-label="Filter by classification" class="px-md py-xs bg-surface border border-border rounded text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Classifications</option>
+              <option value="Confirmed Vulnerability">Confirmed Vulnerability</option>
+              <option value="Potential Concern">Potential Concern</option>
+              <option value="Observation">Observation</option>
+            </select>
+            <input id="filter-search" type="search" placeholder="Filter by asset..." class="px-md py-xs bg-surface border border-border rounded text-body-sm text-on-surface placeholder-on-surface-muted focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">14 total findings</span>
+        </div>
+
+        <!-- Split Workspace: Findings Table + Detailed Finding Inspector -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-lg items-start">
+          <div class="xl:col-span-7 bg-surface-panel border border-border rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-secondary border-b border-border">
+                    <th scope="col" class="px-md py-sm text-on-surface-muted uppercase"><span class="font-label text-label-sm">ID</span></th>
+                    <th scope="col" class="px-md py-sm text-on-surface-muted uppercase"><span class="font-label text-label-sm">Title &amp; Affected Asset</span></th>
+                    <th scope="col" class="px-md py-sm text-on-surface-muted uppercase"><span class="font-label text-label-sm">Severity</span></th>
+                    <th scope="col" class="px-md py-sm text-on-surface-muted uppercase"><span class="font-label text-label-sm">Confidence</span></th>
+                    <th scope="col" class="px-md py-sm text-on-surface-muted uppercase"><span class="font-label text-label-sm">Classification</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr data-finding-id="0" data-sev="Critical" data-cls="Confirmed Vulnerability" data-asset="telemetry-02.meridian-sec.io" class="finding-row bg-surface-elevated cursor-pointer transition-colors duration-state-change">
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface-muted tabular-nums">TF-2026-041</td>
+                    <td class="px-md py-md">
+                      <div class="font-body text-body-md text-on-surface font-medium">Unauthenticated Prometheus Metrics Endpoint</div>
+                      <div class="font-mono text-mono-sm text-primary">telemetry-02.meridian-sec.io:9090</div>
+                    </td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">Critical</span></td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Direct Match</span></td>
+                    <td class="px-md py-md">
+                      <div class="font-label text-label-sm text-critical">Confirmed Vulnerability</div>
+                      <div class="font-mono text-mono-sm text-on-surface-muted">Analyst-Verified</div>
+                    </td>
+                  </tr>
+                  <tr data-finding-id="1" data-sev="High" data-cls="Potential Concern" data-asset="partner-portal.meridian-sec.io" class="finding-row hover:bg-surface-elevated cursor-pointer transition-colors duration-state-change">
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface-muted tabular-nums">TF-2026-039</td>
+                    <td class="px-md py-md">
+                      <div class="font-body text-body-md text-on-surface font-medium">Deprecated TLS 1.1 Protocol Negotiated</div>
+                      <div class="font-mono text-mono-sm text-primary">partner-portal.meridian-sec.io</div>
+                    </td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">High</span></td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Corroborated</span></td>
+                    <td class="px-md py-md">
+                      <div class="font-label text-label-sm text-warning">Potential Concern</div>
+                      <div class="font-mono text-mono-sm text-on-surface-muted">Automatically Detected</div>
+                    </td>
+                  </tr>
+                  <tr data-finding-id="2" data-sev="Medium" data-cls="Observation" data-asset="auth-staging.meridian-sec.io" class="finding-row hover:bg-surface-elevated cursor-pointer transition-colors duration-state-change">
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface-muted tabular-nums">TF-2026-038</td>
+                    <td class="px-md py-md">
+                      <div class="font-body text-body-md text-on-surface font-medium">Certificate Expiring Within 10 Days</div>
+                      <div class="font-mono text-mono-sm text-primary">auth-staging.meridian-sec.io</div>
+                    </td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span></td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Direct Match</span></td>
+                    <td class="px-md py-md">
+                      <div class="font-label text-label-sm text-on-surface-muted">Observation</div>
+                      <div class="font-mono text-mono-sm text-on-surface-muted">Automatically Detected</div>
+                    </td>
+                  </tr>
+                  <tr data-finding-id="3" data-sev="Low" data-cls="Observation" data-asset="docs.meridian-sec.io" class="finding-row hover:bg-surface-elevated cursor-pointer transition-colors duration-state-change">
+                    <td class="px-md py-md font-mono text-mono-sm text-on-surface-muted tabular-nums">TF-2026-035</td>
+                    <td class="px-md py-md">
+                      <div class="font-body text-body-md text-on-surface font-medium">Missing HSTS Header on HTTP Redirect</div>
+                      <div class="font-mono text-mono-sm text-primary">docs.meridian-sec.io</div>
+                    </td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Low</span></td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Possible</span></td>
+                    <td class="px-md py-md">
+                      <div class="font-label text-label-sm text-on-surface-muted">Observation</div>
+                      <div class="font-mono text-mono-sm text-on-surface-muted">Automatically Detected</div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Detailed Finding View -->
+          <aside aria-label="Finding detail view" class="xl:col-span-5 bg-surface-panel border border-border rounded-md p-lg flex flex-col gap-lg">
+            <header class="pb-md border-b border-border flex flex-col gap-xs">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span id="f-id" class="font-mono text-mono-sm text-primary">TF-2026-041</span>
+                  <span id="f-verif" class="px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">Analyst-Verified</span>
+                </div>
+                <span id="f-class" class="px-sm py-xs rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">Confirmed Vulnerability</span>
+              </div>
+              <h2 id="f-title" class="font-headline text-headline-md text-on-surface">Unauthenticated Prometheus Metrics Endpoint</h2>
+              <span id="f-asset" class="font-mono text-mono-sm text-on-surface-muted">telemetry-02.meridian-sec.io (198.51.100.118:9090)</span>
+            </header>
+
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">Summary</span>
+              <p id="f-summary" class="font-body text-body-sm text-on-surface">Port 9090/tcp responds with HTTP 200 on /metrics without authentication, exposing internal container hostnames, Go runtime versions, and request latency histograms.</p>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">Technical Evidence</span>
+              <pre id="f-evidence" class="p-md rounded bg-surface-secondary border border-border font-mono text-mono-sm text-primary overflow-x-auto">GET /metrics HTTP/1.1
+HTTP/1.1 200 OK
+# HELP go_gc_duration_seconds A summary of the pause duration</pre>
+            </div>
+
+            <!-- Evidence Source Reference -->
+            <div class="p-md rounded bg-surface-secondary border border-border flex flex-col gap-sm">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">Evidence Source Reference</span>
+              <dl class="grid grid-cols-2 gap-sm text-body-sm">
+                <div class="flex flex-col gap-xs">
+                  <dt class="text-on-surface-muted">Scan ID</dt>
+                  <dd><button type="button" id="f-scan-btn" class="font-mono text-mono-sm text-primary hover:underline text-left cursor-pointer">SCAN-2026-1218-0412</button></dd>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <dt class="text-on-surface-muted">Snapshot ID</dt>
+                  <dd><button type="button" id="f-snap-btn" class="font-mono text-mono-sm text-primary hover:underline text-left cursor-pointer">SNAP-2026-001</button></dd>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <dt class="text-on-surface-muted">Source Tool</dt>
+                  <dd id="f-source" class="font-mono text-mono-sm text-on-surface">Nmap + HTTP Probe</dd>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <dt class="text-on-surface-muted">Collected At</dt>
+                  <dd id="f-dates" class="font-mono text-mono-sm text-on-surface tabular-nums">2026-12-18 04:12 UTC</dd>
+                </div>
+                <div class="col-span-2 flex flex-col gap-xs">
+                  <dt class="text-on-surface-muted">Evidence Reference</dt>
+                  <dd id="f-evref" class="font-mono text-mono-sm text-on-surface-muted">EV-2026-1218-9090-HTTP200</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="p-md rounded bg-surface-secondary border border-border flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-secondary">Recommended Next Verification Step</span>
+              <p id="f-next" class="font-body text-body-sm text-on-surface">Confirm with infrastructure owner whether port 9090/tcp should be restricted to internal VPC CIDR blocks via security group.</p>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scan / Snapshot Details Modal -->
+  <div id="scan-modal" hidden class="fixed inset-0 z-50 bg-surface/80 flex items-center justify-center p-lg">
+    <div role="dialog" aria-modal="true" aria-labelledby="scan-modal-title" class="w-full max-w-md bg-surface-elevated border border-outline-subtle rounded-md shadow-xl overflow-hidden">
+      <header class="px-lg py-md border-b border-border bg-surface-panel flex items-center justify-between">
+        <h3 id="scan-modal-title" class="font-headline text-headline-sm text-on-surface">Scan &amp; Snapshot Provenance</h3>
+        <button id="close-scan-modal" type="button" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+      <div class="p-lg flex flex-col gap-md text-body-sm">
+        <dl class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between"><dt class="text-on-surface-muted">Scan ID</dt><dd id="m-scan-id" class="font-mono text-mono-sm text-primary">SCAN-2026-1218-0412</dd></div>
+          <div class="flex items-center justify-between"><dt class="text-on-surface-muted">Snapshot ID</dt><dd id="m-snap-id" class="font-mono text-mono-sm text-on-surface">SNAP-2026-001</dd></div>
+          <div class="flex items-center justify-between"><dt class="text-on-surface-muted">Scope Profile</dt><dd class="font-mono text-mono-sm text-on-surface">meridian-sec.io (Authorized)</dd></div>
+          <div class="flex items-center justify-between"><dt class="text-on-surface-muted">Collector Node</dt><dd class="font-mono text-mono-sm text-on-surface">Collector-EU-01</dd></div>
+          <div class="flex items-center justify-between"><dt class="text-on-surface-muted">Tools Executed</dt><dd class="font-mono text-mono-sm text-on-surface-muted">Subfinder · dnspython · Nmap</dd></div>
+        </dl>
+      </div>
+      <footer class="px-lg py-md border-t border-border bg-surface-panel flex justify-end">
+        <button id="done-scan-modal" type="button" class="px-lg py-xs rounded bg-primary text-on-primary font-label text-label-md font-semibold">Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const sidebarNav = document.getElementById('sidebar-nav');
+      if (mobileToggle && sidebarNav) {
+        mobileToggle.addEventListener('click', () => sidebarNav.classList.toggle('hidden'));
+      }
+
+      const findings = [
+        { id: 'TF-2026-041', verif: 'Analyst-Verified', cls: 'Confirmed Vulnerability', title: 'Unauthenticated Prometheus Metrics Endpoint', asset: 'telemetry-02.meridian-sec.io (198.51.100.118:9090)', summary: 'Port 9090/tcp responds with HTTP 200 on /metrics without authentication, exposing internal container hostnames, Go runtime versions, and request latency histograms.', evidence: 'GET /metrics HTTP/1.1\nHTTP/1.1 200 OK\n# HELP go_gc_duration_seconds A summary of the pause duration', scanId: 'SCAN-2026-1218-0412', snapId: 'SNAP-2026-001', source: 'Nmap + HTTP Probe', dates: '2026-12-18 04:12 UTC', evref: 'EV-2026-1218-9090-HTTP200', next: 'Confirm with infrastructure owner whether port 9090/tcp should be restricted to internal VPC CIDR blocks via security group.' },
+        { id: 'TF-2026-039', verif: 'Automatically Detected', cls: 'Potential Concern', title: 'Deprecated TLS 1.1 Protocol Negotiated', asset: 'partner-portal.meridian-sec.io (203.0.113.55:443)', summary: 'TLS handshake succeeded using TLSv1.1 with TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA. This may be intentional for legacy partner clients or an unpatched load balancer policy.', evidence: 'Protocol: TLSv1.1\nCipher: ECDHE-RSA-AES128-SHA\nALPN: http/1.1', scanId: 'SCAN-2026-1218-0412', snapId: 'SNAP-2026-001', source: 'TLS Handshake Scanner', dates: '2026-12-18 04:12 UTC', evref: 'EV-2026-1218-TLS11-443', next: 'Verify partner compatibility requirements before disabling TLS 1.1 on the ingress policy.' },
+        { id: 'TF-2026-038', verif: 'Automatically Detected', cls: 'Observation', title: 'Certificate Expiring Within 10 Days', asset: 'auth-staging.meridian-sec.io (198.51.100.77:443)', summary: 'Leaf certificate issued by Let\'s Encrypt R11 expires on 2026-12-27 10:14 UTC. Automated ACME renewal has not yet published a replacement to CT logs.', evidence: 'NotAfter: 2026-12-27T10:14:00Z\nSerial: 03:91:F2:00:4C:18:9B:D1', scanId: 'SCAN-2026-1218-0412', snapId: 'SNAP-2026-001', source: 'CT Log & Direct TLS Probe', dates: '2026-12-18 04:10 UTC', evref: 'EV-2026-1218-CERT-EXP9D', next: 'Check cert-manager renewal job logs on the staging cluster.' },
+        { id: 'TF-2026-035', verif: 'Automatically Detected', cls: 'Observation', title: 'Missing HSTS Header on HTTP Redirect', asset: 'docs.meridian-sec.io', summary: 'HTTPS response omits Strict-Transport-Security header. Low operational impact on static documentation, noted for baseline hygiene.', evidence: 'HTTP/2 200\nserver: cloudflare\nstrict-transport-security: <absent>', scanId: 'SCAN-2026-1217-2200', snapId: 'SNAP-2026-000', source: 'HTTP Header Inspector', dates: '2026-12-17 22:00 UTC', evref: 'EV-2026-1217-HSTS-ABSENT', next: 'Enable HSTS header in Cloudflare edge rules during next scheduled maintenance.' }
+      ];
+
+      document.querySelectorAll('.finding-row').forEach(row => {
+        row.addEventListener('click', () => {
+          document.querySelectorAll('.finding-row').forEach(r => r.classList.remove('bg-surface-elevated'));
+          row.classList.add('bg-surface-elevated');
+          const f = findings[Number(row.dataset.findingId)];
+          document.getElementById('f-id').textContent = f.id;
+          const verifEl = document.getElementById('f-verif');
+          verifEl.textContent = f.verif;
+          verifEl.className = f.verif === 'Analyst-Verified'
+            ? 'px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm'
+            : 'px-sm py-xs rounded-sm bg-surface-elevated text-on-surface-muted border border-border font-label text-label-sm';
+          document.getElementById('f-class').textContent = f.cls;
+          document.getElementById('f-title').textContent = f.title;
+          document.getElementById('f-asset').textContent = f.asset;
+          document.getElementById('f-summary').textContent = f.summary;
+          document.getElementById('f-evidence').textContent = f.evidence;
+          document.getElementById('f-scan-btn').textContent = f.scanId;
+          document.getElementById('f-snap-btn').textContent = f.snapId;
+          document.getElementById('f-source').textContent = f.source;
+          document.getElementById('f-dates').textContent = f.dates;
+          document.getElementById('f-evref').textContent = f.evref;
+          document.getElementById('f-next').textContent = f.next;
+        });
+      });
+
+      // Filters
+      const sevSel = document.getElementById('filter-severity');
+      const clsSel = document.getElementById('filter-class');
+      const searchIn = document.getElementById('filter-search');
+      function applyFilters() {
+        const s = sevSel ? sevSel.value : 'all';
+        const c = clsSel ? clsSel.value : 'all';
+        const q = searchIn ? searchIn.value.trim().toLowerCase() : '';
+        document.querySelectorAll('.finding-row').forEach(r => {
+          const ok = (s === 'all' || r.dataset.sev === s) &&
+                     (c === 'all' || r.dataset.cls === c) &&
+                     (!q || (r.dataset.asset || '').toLowerCase().includes(q));
+          r.hidden = !ok;
+        });
+      }
+      if (sevSel) sevSel.addEventListener('change', applyFilters);
+      if (clsSel) clsSel.addEventListener('change', applyFilters);
+      if (searchIn) searchIn.addEventListener('input', applyFilters);
+
+      // Scan / Snapshot Modal
+      const scanModal = document.getElementById('scan-modal');
+      function openScanModal() {
+        document.getElementById('m-scan-id').textContent = document.getElementById('f-scan-btn').textContent;
+        document.getElementById('m-snap-id').textContent = document.getElementById('f-snap-btn').textContent;
+        scanModal.hidden = false;
+      }
+      document.getElementById('f-scan-btn').addEventListener('click', openScanModal);
+      document.getElementById('f-snap-btn').addEventListener('click', openScanModal);
+      document.getElementById('close-scan-modal').addEventListener('click', () => { scanModal.hidden = true; });
+      document.getElementById('done-scan-modal').addEventListener('click', () => { scanModal.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

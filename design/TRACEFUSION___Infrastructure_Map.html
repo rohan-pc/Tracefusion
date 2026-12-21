@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infrastructure Map — TRACEFUSION</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e6e786233888942c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B1020',
+        'surface-secondary': '#101827',
+        'surface-panel': '#151F30',
+        'surface-elevated': '#1B293B',
+        'surface-hover': '#273142',
+        'on-surface': '#E8EEF6',
+        'on-surface-muted': '#91A0B5',
+        'border': '#29374A',
+        'outline-subtle': '#3D475A',
+        'primary': '#36C5F0',
+        'on-primary': '#001F29',
+        'primary-container': '#003544',
+        'on-primary-container': '#B9EAFF',
+        'secondary': '#36B8A0',
+        'on-secondary': '#00201A',
+        'secondary-container': '#00382E',
+        'on-secondary-container': '#7EF7DD',
+        'success': '#36B37E',
+        'on-success': '#002113',
+        'success-container': '#003823',
+        'on-success-container': '#82F9BE',
+        'warning': '#E8B04A',
+        'on-warning': '#271900',
+        'warning-container': '#422C00',
+        'on-warning-container': '#FFDEAB',
+        'critical': '#EF6262',
+        'on-critical': '#410006',
+        'critical-container': '#68000F',
+        'on-critical-container': '#FFDAD8',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tf-graph-grid {
+      background-color: #0B1020;
+      background-image: radial-gradient(#29374A 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .tf-edge-flow {
+      stroke-dasharray: 6 4;
+      animation: tfEdgeDash 18s linear infinite;
+    }
+    @keyframes tfEdgeDash {
+      to { stroke-dashoffset: -200; }
+    }
+    @keyframes tfPageEnter {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tf-page-enter { animation: tfPageEnter 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .tf-page-enter, .tf-edge-flow { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside class="w-full lg:w-60 shrink-0 bg-surface-secondary border-b lg:border-b-0 lg:border-r border-border lg:min-h-screen flex flex-col justify-between">
+      <div>
+        <div class="px-lg py-lg border-b border-border flex items-center justify-between">
+          <div class="flex items-center gap-md">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="2" y="2" width="24" height="24" rx="5" fill="#151F30" stroke="#29374A" stroke-width="1.2"></rect>
+              <path d="M14 6.5L20.5 10.25V17.75L14 21.5L7.5 17.75V10.25L14 6.5Z" stroke="#36C5F0" stroke-width="1.4"></path>
+              <circle cx="14" cy="14" r="2.2" fill="#36B8A0"></circle>
+              <path d="M14 6.5V11.8M20.5 17.75L15.9 15.1M7.5 17.75L12.1 15.1" stroke="#36C5F0" stroke-width="1.2" stroke-linecap="round"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-wider">TRACEFUSION</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Attack Surface Intel</span>
+            </div>
+          </div>
+          <button type="button" id="mobile-nav-toggle" aria-label="Toggle navigation" class="lg:hidden p-xs rounded bg-surface-elevated border border-border text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" aria-label="Primary" class="hidden lg:flex flex-col gap-xs p-md">
+          <a href="../overview/Overview.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Overview</span>
+          </a>
+          <a href="../scope-targets/ScopeTargets.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gps_fixed</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Scope &amp; Targets</span>
+          </a>
+          <a href="../asset-discovery/AssetDiscovery.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radar</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Asset Discovery</span>
+          </a>
+          <a href="../infrastructure-map/InfrastructureMap.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-surface-elevated text-primary border border-border transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Infrastructure Map</span>
+          </a>
+          <a href="../change-monitoring/ChangeMonitoring.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Change Monitoring</span>
+          </a>
+          <a href="../tls-intelligence/TlsIntelligence.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">TLS Intelligence</span>
+          </a>
+          <a href="../findings/Findings.html" class="flex items-center justify-between gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Findings</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-xs rounded-sm bg-surface-elevated text-on-surface-muted tabular-nums">14</span>
+          </a>
+          <a href="../reports/Reports.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-sm p-md border-t border-border">
+        <div class="px-md py-sm rounded bg-surface-panel border border-border flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <span class="inline-block w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Collectors Online</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">3/3</span>
+        </div>
+        <button type="button" class="flex items-center gap-md px-md py-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-panel transition-colors duration-state-change text-left">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Settings</span>
+        </button>
+        <div data-component-id="user-profile" data-component-type="profile" class="flex items-center gap-md px-md py-xs">
+          <div class="w-7 h-7 rounded bg-primary-container border border-primary/30 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[16px] text-on-primary-container" aria-hidden="true">shield_person</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Security Analyst</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">TRACEFUSION Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Header -->
+      <header class="border-b border-border bg-surface-secondary/60 px-xl py-lg flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Infrastructure Map</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Interactive relationship graph across domains, IPs, ASNs, certificates, and services.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="relative">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="node-search" type="search" placeholder="Search nodes..." class="pl-9 pr-md py-xs bg-surface-panel border border-border rounded text-body-sm text-on-surface placeholder-on-surface-muted focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <select id="type-filter" aria-label="Filter by asset type" class="px-md py-xs bg-surface-panel border border-border rounded text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">All Entity Types</option>
+            <option value="domain">Root Domains</option>
+            <option value="subdomain">Subdomains</option>
+            <option value="ip">IP Addresses</option>
+            <option value="asn">Autonomous Systems</option>
+            <option value="cert">TLS Certificates</option>
+            <option value="service">Services</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Workspace Grid: Graph Canvas (8 cols) + Relationship Details Panel (4 cols) -->
+      <div class="p-xl flex-1 grid grid-cols-1 xl:grid-cols-12 gap-lg items-stretch max-w-[1440px] w-full mx-auto tf-page-enter">
+        <!-- Dark Graph Canvas -->
+        <section aria-label="Infrastructure relationship canvas" class="xl:col-span-8 tf-graph-grid border border-border rounded-md relative overflow-hidden min-h-[640px] flex flex-col justify-between">
+          <!-- Top-Left Disclaimer & Zoom Controls -->
+          <div class="p-md flex flex-wrap items-center justify-between gap-md z-10 pointer-events-none">
+            <div class="px-md py-xs rounded bg-surface-panel/95 border border-border pointer-events-auto">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Observed technical linkage only — inferred relationships do not imply ownership or causality.</span>
+            </div>
+            <div class="flex items-center gap-xs bg-surface-panel border border-border rounded p-xs pointer-events-auto">
+              <button id="zoom-in" type="button" aria-label="Zoom in" class="w-7 h-7 rounded-sm hover:bg-surface-elevated text-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">add</span></button>
+              <button id="zoom-out" type="button" aria-label="Zoom out" class="w-7 h-7 rounded-sm hover:bg-surface-elevated text-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">remove</span></button>
+              <button id="zoom-reset" type="button" aria-label="Fit to view" title="Fit to view" class="px-sm h-7 rounded-sm hover:bg-surface-elevated text-on-surface-muted hover:text-on-surface flex items-center gap-xs font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]">center_focus_strong</span>
+                <span>Fit</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Graph -->
+          <div class="flex-1 flex items-center justify-center overflow-hidden px-sm">
+            <svg id="infra-svg" viewBox="0 0 840 500" class="w-full h-full transition-transform duration-surface-enter" style="transform: scale(1);">
+              <!-- Direct Observation Edges (Solid) -->
+              <g fill="none" stroke-width="1.6">
+                <line class="graph-edge cursor-pointer" data-rel="rel-root-sub1" x1="185" y1="250" x2="245" y2="112" stroke="#36C5F0" stroke-opacity="0.7"></line>
+                <line class="graph-edge cursor-pointer" data-rel="rel-root-sub2" x1="185" y1="250" x2="245" y2="250" stroke="#36C5F0" stroke-opacity="0.85"></line>
+                <line class="graph-edge cursor-pointer" data-rel="rel-root-sub3" x1="185" y1="250" x2="245" y2="388" stroke="#36B8A0" stroke-opacity="0.65"></line>
+                <line class="graph-edge cursor-pointer" data-rel="rel-sub1-ip1" x1="405" y1="112" x2="475" y2="88" stroke="#36C5F0" stroke-opacity="0.65"></line>
+                <line class="graph-edge cursor-pointer" data-rel="rel-sub2-ip2" x1="405" y1="250" x2="475" y2="218" stroke="#36C5F0" stroke-opacity="0.8"></line>
+                <line class="graph-edge cursor-pointer" data-rel="rel-sub2-cert1" x1="405" y1="250" x2="475" y2="314" stroke="#E8B04A" stroke-opacity="0.75"></line>
+                <line class="graph-edge cursor-pointer" data-rel="rel-sub3-svc2" x1="405" y1="388" x2="475" y2="410" stroke="#EF6262" stroke-opacity="0.75"></line>
+                <line class="graph-edge cursor-pointer" data-rel="rel-ip2-svc1" x1="620" y1="218" x2="675" y2="340" stroke="#36B8A0" stroke-opacity="0.65"></line>
+              </g>
+              <!-- Inferred Relationship Edges (Dashed) -->
+              <g fill="none" stroke-width="1.5">
+                <line class="graph-edge tf-edge-flow cursor-pointer" data-rel="rel-ip1-asn1" x1="620" y1="88" x2="675" y2="88" stroke="#91A0B5" stroke-opacity="0.75"></line>
+                <line class="graph-edge tf-edge-flow cursor-pointer" data-rel="rel-ip2-asn2" x1="620" y1="218" x2="675" y2="218" stroke="#91A0B5" stroke-opacity="0.75"></line>
+                <line class="graph-edge tf-edge-flow cursor-pointer" data-rel="rel-cert1-sub1" x1="548" y1="288" x2="360" y2="138" stroke="#E8B04A" stroke-opacity="0.5"></line>
+              </g>
+
+              <!-- Node: Root Domain -->
+              <g class="graph-node cursor-pointer" data-node="root" data-type="domain" data-label="meridian-sec.io root domain" transform="translate(30, 224)">
+                <rect width="155" height="52" rx="6" fill="#1B293B" stroke="#36C5F0" stroke-width="1.8"></rect>
+                <text x="14" y="21" fill="#36C5F0" font-family="Inter, sans-serif" font-size="10" font-weight="600">ROOT DOMAIN</text>
+                <text x="14" y="38" fill="#E8EEF6" font-family="JetBrains Mono, monospace" font-size="11">meridian-sec.io</text>
+              </g>
+
+              <!-- Node: Subdomain 1 -->
+              <g class="graph-node cursor-pointer" data-node="sub1" data-type="subdomain" data-label="api-v3.meridian-sec.io subdomain" transform="translate(245, 86)">
+                <rect width="160" height="52" rx="6" fill="#151F30" stroke="#36B8A0" stroke-width="1.4"></rect>
+                <text x="14" y="21" fill="#36B8A0" font-family="Inter, sans-serif" font-size="10" font-weight="600">SUBDOMAIN</text>
+                <text x="14" y="38" fill="#E8EEF6" font-family="JetBrains Mono, monospace" font-size="11">api-v3.meridian..</text>
+              </g>
+
+              <!-- Node: Subdomain 2 (Selected) -->
+              <g class="graph-node cursor-pointer" data-node="sub2" data-type="subdomain" data-label="pay-gw.meridian-sec.io subdomain" transform="translate(245, 224)">
+                <rect width="160" height="52" rx="6" fill="#1B293B" stroke="#36C5F0" stroke-width="2"></rect>
+                <text x="14" y="21" fill="#36C5F0" font-family="Inter, sans-serif" font-size="10" font-weight="600">SUBDOMAIN</text>
+                <text x="14" y="38" fill="#E8EEF6" font-family="JetBrains Mono, monospace" font-size="11">pay-gw.meridian..</text>
+              </g>
+
+              <!-- Node: Subdomain 3 -->
+              <g class="graph-node cursor-pointer" data-node="sub3" data-type="subdomain" data-label="telemetry-02.meridian-sec.io subdomain" transform="translate(245, 362)">
+                <rect width="160" height="52" rx="6" fill="#151F30" stroke="#36B8A0" stroke-width="1.4"></rect>
+                <text x="14" y="21" fill="#36B8A0" font-family="Inter, sans-serif" font-size="10" font-weight="600">SUBDOMAIN</text>
+                <text x="14" y="38" fill="#E8EEF6" font-family="JetBrains Mono, monospace" font-size="11">telemetry-02..</text>
+              </g>
+
+              <!-- Node: IP 1 -->
+              <g class="graph-node cursor-pointer" data-node="ip1" data-type="ip" data-label="52.84.125.91 ip address" transform="translate(475, 62)">
+                <rect width="145" height="52" rx="6" fill="#151F30" stroke="#29374A" stroke-width="1.4"></rect>
+                <text x="14" y="21" fill="#91A0B5" font-family="Inter, sans-serif" font-size="10" font-weight="600">IP ADDRESS</text>
+                <text x="14" y="38" fill="#E8EEF6" font-family="JetBrains Mono, monospace" font-size="11">52.84.125.91</text>
+              </g>
+
+              <!-- Node: IP 2 -->
+              <g class="graph-node cursor-pointer" data-node="ip2" data-type="ip" data-label="203.0.113.10 ip address" transform="translate(475, 192)">
+                <rect width="145" height="52" rx="6" fill="#151F30" stroke="#29374A" stroke-width="1.4"></rect>
+                <text x="14" y="21" fill="#91A0B5" font-family="Inter, sans-serif" font-size="10" font-weight="600">IP ADDRESS</text>
+                <text x="14" y="38" fill="#E8EEF6" font-family="JetBrains Mono, monospace" font-size="11">203.0.113.10</text>
+              </g>
+
+              <!-- Node: TLS Cert -->
+              <g class="graph-node cursor-pointer" data-node="cert1" data-type="cert" data-label="tls certificate serial 9f0c pay-gw" transform="translate(475, 288)">
+                <rect width="145" height="52" rx="6" fill="#151F30" stroke="#E8B04A" stroke-width="1.4"></rect>
+                <text x="14" y="21" fill="#E8B04A" font-family="Inter, sans-serif" font-size="10" font-weight="600">TLS CERTIFICATE</text>
+                <text x="14" y="38" fill="#E8EEF6" font-family="JetBrains Mono, monospace" font-size="11">Serial ..9F0C</text>
+              </g>
+
+              <!-- Node: Service (Telemetry) -->
+              <g class="graph-node cursor-pointer" data-node="svc2" data-type="service" data-label="prometheus http 9090 service" transform="translate(475, 384)">
+                <rect width="145" height="52" rx="6" fill="#151F30" stroke="#EF6262" stroke-width="1.4"></rect>
+                <text x="14" y="21" fill="#EF6262" font-family="Inter, sans-serif" font-size="10" font-weight="600">SERVICE · 9090</text>
+                <text x="14" y="38" fill="#E8EEF6" font-family="JetBrains Mono, monospace" font-size="11">Prometheus HTTP</text>
+              </g>
+
+              <!-- Node: ASN 1 -->
+              <g class="graph-node cursor-pointer" data-node="asn1" data-type="asn" data-label="as16509 amazon asn" transform="translate(675, 62)">
+                <rect width="140" height="52" rx="6" fill="#151F30" stroke="#29374A" stroke-width="1.4"></rect>
+                <text x="14" y="21" fill="#91A0B5" font-family="Inter, sans-serif" font-size="10" font-weight="600">ASN</text>
+                <text x="14" y="38" fill="#E8EEF6" font-family="JetBrains Mono, monospace" font-size="11">AS16509 Amazon</text>
+              </g>
+
+              <!-- Node: ASN 2 -->
+              <g class="graph-node cursor-pointer" data-node="asn2" data-type="asn" data-label="as13335 cloudflare asn" transform="translate(675, 192)">
+                <rect width="140" height="52" rx="6" fill="#151F30" stroke="#29374A" stroke-width="1.4"></rect>
+                <text x="14" y="21" fill="#91A0B5" font-family="Inter, sans-serif" font-size="10" font-weight="600">ASN</text>
+                <text x="14" y="38" fill="#E8EEF6" font-family="JetBrains Mono, monospace" font-size="11">AS13335 Cloudflare</text>
+              </g>
+
+              <!-- Node: Service 1 -->
+              <g class="graph-node cursor-pointer" data-node="svc1" data-type="service" data-label="tls 1.3 gateway 443 service" transform="translate(675, 314)">
+                <rect width="140" height="52" rx="6" fill="#151F30" stroke="#36B8A0" stroke-width="1.4"></rect>
+                <text x="14" y="21" fill="#36B8A0" font-family="Inter, sans-serif" font-size="10" font-weight="600">SERVICE · 443</text>
+                <text x="14" y="38" fill="#E8EEF6" font-family="JetBrains Mono, monospace" font-size="11">TLS 1.3 Gateway</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Legend Bar -->
+          <div class="px-lg py-sm border-t border-border bg-surface-panel/95 flex flex-wrap items-center justify-between gap-md text-body-sm">
+            <div class="flex flex-wrap items-center gap-md">
+              <span class="inline-flex items-center gap-xs text-on-surface-muted"><span class="w-2.5 h-2.5 rounded-xs bg-primary"></span>Root / Selected</span>
+              <span class="inline-flex items-center gap-xs text-on-surface-muted"><span class="w-2.5 h-2.5 rounded-xs bg-secondary"></span>Subdomain / Service</span>
+              <span class="inline-flex items-center gap-xs text-on-surface-muted"><span class="w-2.5 h-2.5 rounded-xs bg-on-surface-muted"></span>IP / ASN</span>
+              <span class="inline-flex items-center gap-xs text-on-surface-muted"><span class="w-2.5 h-2.5 rounded-xs bg-warning"></span>TLS Cert</span>
+              <span class="inline-flex items-center gap-xs text-on-surface-muted"><span class="w-2.5 h-2.5 rounded-xs bg-critical"></span>Flagged</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-md border-l border-border pl-md">
+              <span class="inline-flex items-center gap-xs text-on-surface">
+                <svg width="22" height="6" viewBox="0 0 22 6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="#36C5F0" stroke-width="2"></line></svg>
+                <span>Direct Observation</span>
+              </span>
+              <span class="inline-flex items-center gap-xs text-on-surface-muted">
+                <svg width="22" height="6" viewBox="0 0 22 6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="#91A0B5" stroke-width="2" stroke-dasharray="4 3"></line></svg>
+                <span>Inferred Relationship</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right-Side Relationship Details Panel -->
+        <aside aria-label="Selected node details" class="xl:col-span-4 bg-surface-panel border border-border rounded-md p-lg flex flex-col gap-lg">
+          <header class="pb-md border-b border-border flex flex-col gap-xs">
+            <span id="map-node-type" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Subdomain</span>
+            <h2 id="map-node-title" class="font-mono text-mono-md text-on-surface font-medium">pay-gw.meridian-sec.io</h2>
+          </header>
+
+          <dl class="flex flex-col gap-md text-body-sm">
+            <div class="flex items-center justify-between">
+              <dt class="text-on-surface-muted">First Observed</dt>
+              <dd id="map-first" class="font-mono text-mono-sm text-on-surface tabular-nums">2026-10-02 14:20 UTC</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-on-surface-muted">Last Verified</dt>
+              <dd id="map-last" class="font-mono text-mono-sm text-on-surface tabular-nums">2026-12-18 04:12 UTC</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-on-surface-muted">Evidence Confidence</dt>
+              <dd id="map-conf"><span class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Direct Match</span></dd>
+            </div>
+          </dl>
+
+          <div class="pt-md border-t border-border flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Connected Relationships</span>
+            <div id="map-relations" class="flex flex-col gap-xs">
+              <button type="button" data-rel="rel-root-sub2" class="rel-item w-full text-left p-sm rounded bg-surface-elevated border border-primary/50 flex items-center justify-between hover:bg-surface-hover transition-colors">
+                <span class="font-body text-body-sm text-on-surface">Parent Domain</span>
+                <span class="font-mono text-mono-sm text-primary">meridian-sec.io</span>
+              </button>
+              <button type="button" data-rel="rel-sub2-ip2" class="rel-item w-full text-left p-sm rounded bg-surface-secondary border border-border flex items-center justify-between hover:bg-surface-hover transition-colors">
+                <span class="font-body text-body-sm text-on-surface-muted">Resolves To</span>
+                <span class="font-mono text-mono-sm text-on-surface">203.0.113.10</span>
+              </button>
+              <button type="button" data-rel="rel-sub2-cert1" class="rel-item w-full text-left p-sm rounded bg-surface-secondary border border-border flex items-center justify-between hover:bg-surface-hover transition-colors">
+                <span class="font-body text-body-sm text-on-surface-muted">Presents Cert</span>
+                <span class="font-mono text-mono-sm text-warning">Serial ..9F0C</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Selected Relationship Inspection Card -->
+          <div class="pt-md border-t border-border flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Relationship Detail</span>
+              <span id="rel-class-badge" class="px-sm py-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Direct Observation</span>
+            </div>
+            <dl class="p-md rounded bg-surface-secondary border border-border flex flex-col gap-sm text-body-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <dt class="text-on-surface-muted">Source Node</dt>
+                <dd id="rel-src" class="font-mono text-mono-sm text-on-surface truncate">meridian-sec.io</dd>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <dt class="text-on-surface-muted">Destination Node</dt>
+                <dd id="rel-dst" class="font-mono text-mono-sm text-primary truncate">pay-gw.meridian-sec.io</dd>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <dt class="text-on-surface-muted">Relationship Type</dt>
+                <dd id="rel-type" class="font-body text-body-sm text-on-surface">DNS Subdomain Delegation</dd>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <dt class="text-on-surface-muted">Evidence Source</dt>
+                <dd id="rel-source" class="font-mono text-mono-sm text-on-surface">dnspython · NS/SOA</dd>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <dt class="text-on-surface-muted">Observed At</dt>
+                <dd id="rel-time" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">2026-12-18 04:12 UTC</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const sidebarNav = document.getElementById('sidebar-nav');
+      if (mobileToggle && sidebarNav) {
+        mobileToggle.addEventListener('click', () => sidebarNav.classList.toggle('hidden'));
+      }
+
+      let scale = 1;
+      const svg = document.getElementById('infra-svg');
+      document.getElementById('zoom-in').addEventListener('click', () => { scale = Math.min(1.45, scale + 0.12); svg.style.transform = `scale(${scale})`; });
+      document.getElementById('zoom-out').addEventListener('click', () => { scale = Math.max(0.75, scale - 0.12); svg.style.transform = `scale(${scale})`; });
+      document.getElementById('zoom-reset').addEventListener('click', () => { scale = 1; svg.style.transform = 'scale(1)'; });
+
+      const confClasses = {
+        'Direct Match': 'bg-success-container text-on-success-container',
+        'Corroborated': 'bg-primary-container text-on-primary-container',
+        'Possible': 'bg-warning-container text-on-warning-container',
+        'Weak': 'bg-surface-elevated text-on-surface-muted border border-border'
+      };
+
+      const relMeta = {
+        'rel-root-sub1': { src: 'meridian-sec.io', dst: 'api-v3.meridian-sec.io', type: 'DNS Subdomain Record', source: 'Subfinder + dnspython', time: '2026-12-18 03:48 UTC', cls: 'Direct Observation' },
+        'rel-root-sub2': { src: 'meridian-sec.io', dst: 'pay-gw.meridian-sec.io', type: 'DNS Subdomain Delegation', source: 'dnspython · NS/SOA', time: '2026-12-18 04:12 UTC', cls: 'Direct Observation' },
+        'rel-root-sub3': { src: 'meridian-sec.io', dst: 'telemetry-02.meridian-sec.io', type: 'DNS Subdomain Record', source: 'Amass + dnspython', time: '2026-12-18 04:12 UTC', cls: 'Direct Observation' },
+        'rel-sub1-ip1': { src: 'api-v3.meridian-sec.io', dst: '52.84.125.91', type: 'A Record Resolution', source: 'dnspython · A', time: '2026-12-18 04:12 UTC', cls: 'Direct Observation' },
+        'rel-sub2-ip2': { src: 'pay-gw.meridian-sec.io', dst: '203.0.113.10', type: 'A Record Resolution', source: 'dnspython · A', time: '2026-12-18 04:12 UTC', cls: 'Direct Observation' },
+        'rel-sub2-cert1': { src: 'pay-gw.meridian-sec.io', dst: 'Serial ..9F0C', type: 'TLS Certificate Presented', source: 'TLS Handshake Probe', time: '2026-12-18 04:12 UTC', cls: 'Direct Observation' },
+        'rel-sub3-svc2': { src: 'telemetry-02.meridian-sec.io', dst: 'Prometheus HTTP (9090)', type: 'Open TCP Service', source: 'Nmap · 9090/tcp', time: '2026-12-18 04:12 UTC', cls: 'Direct Observation' },
+        'rel-ip2-svc1': { src: '203.0.113.10', dst: 'TLS 1.3 Gateway (443)', type: 'Listening Endpoint', source: 'Nmap · 443/tcp', time: '2026-12-18 04:12 UTC', cls: 'Direct Observation' },
+        'rel-ip1-asn1': { src: '52.84.125.91', dst: 'AS16509 Amazon', type: 'BGP Prefix Announcement', source: 'Public ASN / BGP Feed', time: '2026-12-18 04:00 UTC', cls: 'Inferred Relationship' },
+        'rel-ip2-asn2': { src: '203.0.113.10', dst: 'AS13335 Cloudflare', type: 'BGP Prefix Announcement', source: 'Public ASN / BGP Feed', time: '2026-12-18 04:00 UTC', cls: 'Inferred Relationship' },
+        'rel-cert1-sub1': { src: 'Serial ..9F0C', dst: 'api-v3.meridian-sec.io', type: 'Shared SAN / Issuer Linkage', source: 'CT Log Correlation', time: '2026-12-18 03:50 UTC', cls: 'Inferred Relationship' }
+      };
+
+      const nodeMeta = {
+        root: { type: 'Root Domain', title: 'meridian-sec.io', first: '2026-01-10 00:00 UTC', last: '2026-12-18 04:12 UTC', conf: 'Direct Match', rels: [['Subdomain', 'api-v3.meridian-sec.io', 'rel-root-sub1'], ['Subdomain', 'pay-gw.meridian-sec.io', 'rel-root-sub2'], ['Subdomain', 'telemetry-02.meridian-sec.io', 'rel-root-sub3']] },
+        sub1: { type: 'Subdomain', title: 'api-v3.meridian-sec.io', first: '2026-12-18 03:48 UTC', last: '2026-12-18 04:12 UTC', conf: 'Direct Match', rels: [['Parent Domain', 'meridian-sec.io', 'rel-root-sub1'], ['Resolves To', '52.84.125.91', 'rel-sub1-ip1'], ['SAN Linkage', 'Serial ..9F0C', 'rel-cert1-sub1']] },
+        sub2: { type: 'Subdomain', title: 'pay-gw.meridian-sec.io', first: '2026-10-02 14:20 UTC', last: '2026-12-18 04:12 UTC', conf: 'Direct Match', rels: [['Parent Domain', 'meridian-sec.io', 'rel-root-sub2'], ['Resolves To', '203.0.113.10', 'rel-sub2-ip2'], ['Presents Cert', 'Serial ..9F0C', 'rel-sub2-cert1']] },
+        sub3: { type: 'Subdomain', title: 'telemetry-02.meridian-sec.io', first: '2026-12-17 11:05 UTC', last: '2026-12-18 04:12 UTC', conf: 'Corroborated', rels: [['Parent Domain', 'meridian-sec.io', 'rel-root-sub3'], ['Exposes Service', 'Prometheus 9090', 'rel-sub3-svc2']] },
+        ip1: { type: 'IP Address', title: '52.84.125.91', first: '2026-12-18 03:48 UTC', last: '2026-12-18 04:12 UTC', conf: 'Direct Match', rels: [['Resolved From', 'api-v3.meridian-sec.io', 'rel-sub1-ip1'], ['Announced By', 'AS16509 Amazon', 'rel-ip1-asn1']] },
+        ip2: { type: 'IP Address', title: '203.0.113.10', first: '2026-10-02 14:20 UTC', last: '2026-12-18 04:12 UTC', conf: 'Direct Match', rels: [['Resolved From', 'pay-gw.meridian-sec.io', 'rel-sub2-ip2'], ['Announced By', 'AS13335 Cloudflare', 'rel-ip2-asn2'], ['Hosts Service', 'TLS 1.3 Gateway', 'rel-ip2-svc1']] },
+        cert1: { type: 'TLS Certificate', title: '*.pay-gw.meridian-sec.io (..9F0C)', first: '2026-12-18 01:04 UTC', last: '2026-12-18 04:12 UTC', conf: 'Direct Match', rels: [['Presented By', 'pay-gw.meridian-sec.io', 'rel-sub2-cert1'], ['Shared SAN', 'api-v3.meridian-sec.io', 'rel-cert1-sub1']] },
+        svc2: { type: 'Service · 9090/tcp', title: 'Prometheus HTTP Metrics', first: '2026-12-17 11:05 UTC', last: '2026-12-18 04:12 UTC', conf: 'Corroborated', rels: [['Hosted On', 'telemetry-02.meridian-sec.io', 'rel-sub3-svc2']] },
+        asn1: { type: 'Autonomous System', title: 'AS16509 — Amazon.com, Inc.', first: '2026-01-10 00:00 UTC', last: '2026-12-18 04:12 UTC', conf: 'Possible', rels: [['BGP Prefix', '52.84.125.91', 'rel-ip1-asn1']] },
+        asn2: { type: 'Autonomous System', title: 'AS13335 — Cloudflare, Inc.', first: '2026-10-02 14:20 UTC', last: '2026-12-18 04:12 UTC', conf: 'Possible', rels: [['BGP Prefix', '203.0.113.10', 'rel-ip2-asn2']] },
+        svc1: { type: 'Service · 443/tcp', title: 'TLS 1.3 Gateway', first: '2026-10-02 14:20 UTC', last: '2026-12-18 04:12 UTC', conf: 'Direct Match', rels: [['Listening On', '203.0.113.10', 'rel-ip2-svc1']] }
+      };
+
+      function showRelationship(relId) {
+        const r = relMeta[relId];
+        if (!r) return;
+        document.getElementById('rel-src').textContent = r.src;
+        document.getElementById('rel-dst').textContent = r.dst;
+        document.getElementById('rel-type').textContent = r.type;
+        document.getElementById('rel-source').textContent = r.source;
+        document.getElementById('rel-time').textContent = r.time;
+        const badge = document.getElementById('rel-class-badge');
+        badge.textContent = r.cls;
+        badge.className = r.cls === 'Direct Observation'
+          ? 'px-sm py-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm'
+          : 'px-sm py-xs rounded-sm bg-surface-elevated text-on-surface-muted border border-border font-label text-label-sm';
+
+        document.querySelectorAll('.rel-item').forEach(btn => {
+          const active = btn.dataset.rel === relId;
+          btn.className = active
+            ? 'rel-item w-full text-left p-sm rounded bg-surface-elevated border border-primary/50 flex items-center justify-between hover:bg-surface-hover transition-colors'
+            : 'rel-item w-full text-left p-sm rounded bg-surface-secondary border border-border flex items-center justify-between hover:bg-surface-hover transition-colors';
+        });
+      }
+
+      document.querySelectorAll('.graph-edge').forEach(edge => {
+        edge.addEventListener('click', () => showRelationship(edge.dataset.rel));
+      });
+
+      document.querySelectorAll('.graph-node').forEach(node => {
+        node.addEventListener('click', () => {
+          const info = nodeMeta[node.dataset.node];
+          if (!info) return;
+          document.getElementById('map-node-type').textContent = info.type;
+          document.getElementById('map-node-title').textContent = info.title;
+          document.getElementById('map-first').textContent = info.first;
+          document.getElementById('map-last').textContent = info.last;
+          const confEl = document.getElementById('map-conf');
+          confEl.innerHTML = `<span class="px-sm py-xs rounded-sm ${confClasses[info.conf] || confClasses['Weak']} font-label text-label-sm">${info.conf}</span>`;
+
+          const list = document.getElementById('map-relations');
+          list.innerHTML = '';
+          info.rels.forEach((rel, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.rel = rel[2];
+            btn.className = i === 0
+              ? 'rel-item w-full text-left p-sm rounded bg-surface-elevated border border-primary/50 flex items-center justify-between hover:bg-surface-hover transition-colors'
+              : 'rel-item w-full text-left p-sm rounded bg-surface-secondary border border-border flex items-center justify-between hover:bg-surface-hover transition-colors';
+            btn.innerHTML = `<span class="font-body text-body-sm text-on-surface-muted">${rel[0]}</span><span class="font-mono text-mono-sm text-primary">${rel[1]}</span>`;
+            btn.addEventListener('click', () => showRelationship(rel[2]));
+            list.appendChild(btn);
+          });
+          if (info.rels[0]) showRelationship(info.rels[0][2]);
+        });
+      });
+
+      // Filter & Search Highlight
+      const typeFilter = document.getElementById('type-filter');
+      const nodeSearch = document.getElementById('node-search');
+      function applyGraphFilter() {
+        const typeVal = typeFilter ? typeFilter.value : 'all';
+        const q = nodeSearch ? nodeSearch.value.trim().toLowerCase() : '';
+        document.querySelectorAll('.graph-node').forEach(node => {
+          const matchType = typeVal === 'all' || node.dataset.type === typeVal;
+          const matchQuery = !q || (node.dataset.label || '').includes(q);
+          node.style.opacity = (matchType && matchQuery) ? '1' : '0.22';
+        });
+      }
+      if (typeFilter) typeFilter.addEventListener('change', applyGraphFilter);
+      if (nodeSearch) nodeSearch.addEventListener('input', applyGraphFilter);
+
+      document.querySelectorAll('.rel-item').forEach(btn => {
+        btn.addEventListener('click', () => showRelationship(btn.dataset.rel));
+      });
+    })();
+  </script>
+
+
+</body></html>
